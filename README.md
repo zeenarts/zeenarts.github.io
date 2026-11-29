@@ -2,6 +2,8 @@
 
 *Art that feels alive.* Original hand-painted texture art by **Shehzeen Syed (Zeen Arts)**.
 
+**Website: https://zeenarts.github.io**
+
 This repository holds everything used to make the Zeen Arts catalog and website:
 
 - **Website** (`Website/`): a static site with a home page, a gallery of all 30 artworks, a page per
@@ -85,7 +87,7 @@ The site is plain HTML/CSS, so any static host works:
 
 | Host | Free address | How |
 |---|---|---|
-| GitHub Pages | `username.github.io/repo` | Repo Settings → Pages → deploy from a GitHub Actions workflow (included: `.github/workflows/pages.yml`) |
+| GitHub Pages (in use) | `zeenarts.github.io` | Deploys automatically on every push to `main` via `.github/workflows/pages.yml` |
 | Netlify | `name.netlify.app` | Drag the `Website/` folder onto app.netlify.com/drop |
 | Cloudflare Pages | `name.pages.dev` | Connect the repo, build output directory `Website` |
 | Vercel | `name.vercel.app` | Import the repo, output directory `Website` |
