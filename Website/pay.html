@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay | Zeen Arts</title>
+<meta name="description" content="Zeen Arts by Shehzeen Syed: original hand-painted texture art. Art that feels alive.">
+<meta property="og:title" content="Pay | Zeen Arts">
+<meta property="og:description" content="Zeen Arts by Shehzeen Syed: original hand-painted texture art. Art that feels alive.">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img src="images/logo.png" alt="Zeen Arts logo"><span>Zeen Arts</span></a>
+  <input type="checkbox" id="menu" aria-label="Menu"><label for="menu" class="burger"><i></i><i></i><i></i></label>
+  <nav><a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="pay.html" class=active>Pay</a></nav>
+</header>
+<main>
+
+<section class="wrap narrow">
+  <div class="section-head"><p class="eyebrow">Secure payment</p><h1 class="script">Pay for your artwork</h1>
+  <p class="lead">Pricing is shared on request. Once we've agreed the price on WhatsApp or Instagram, pay here.</p></div>
+  <form class="payform" onsubmit="return false">
+    <label>Artwork<select id="art"><option value="01">No. 01 · Shoreline Symphony</option><option value="02">No. 02 · Above the Clouds</option><option value="03">No. 03 · The Gathering</option><option value="04">No. 04 · Grace in Gold</option><option value="05">No. 05 · Boho Reverie</option><option value="06">No. 06 · Golden Gaze</option><option value="07">No. 07 · The Royal Balcony</option><option value="08">No. 08 · Fairy Glow</option><option value="09">No. 09 · Guardian of Gotham</option><option value="10">No. 10 · Red Velocity</option><option value="11">No. 11 · Silent Bloom</option><option value="12">No. 12 · The Forest Light</option><option value="13">No. 13 · Flowing Grace</option><option value="14">No. 14 · The Blue Sanctuary</option><option value="15">No. 15 · The Pink Escape</option><option value="16">No. 16 · Little Window, Big Sea</option><option value="17">No. 17 · Home Sweet Home</option><option value="18">No. 18 · The Little Red Ride</option><option value="19">No. 19 · The Blossom Path</option><option value="20">No. 20 · Brew &amp; Books</option><option value="21">No. 21 · Heart of the Beast</option><option value="22">No. 22 · Skyline in Flames</option><option value="23">No. 23 · Santorini Lane</option><option value="24">No. 24 · The Silver Vase</option><option value="25">No. 25 · Lantern on the Sea</option><option value="26">No. 26 · Crimson Sky</option><option value="27">No. 27 · Dreamscape Trilogy</option><option value="28">No. 28 · Whispers in Relief</option><option value="29">No. 29 · Beyond What We See</option><option value="30">No. 30 · Golden Harmony</option></select></label>
+    <label>Agreed amount (₹)<input id="amt" type="number" min="1" step="1" inputmode="numeric" placeholder="Amount we agreed"></label>
+  </form>
+  <div class="paygrid">
+    <div class="paybox">
+      <h3>Pay by UPI</h3>
+      <p class="muted">GPay, PhonePe, Paytm or any UPI app.</p>
+      <img class="qr" src="images/upi_qr.png" alt="UPI QR code">
+      <p>UPI ID: <strong>9686445120@axl</strong></p>
+      <a class="btn" id="upiBtn" href="#">Open UPI app</a>
+      <p class="muted small">The button works on phones. On a computer, scan the QR code instead.</p>
+    </div></div>
+  <div class="paybox note">
+    <h3>After paying</h3>
+    <p>Send us a screenshot of the payment on WhatsApp so we can confirm and arrange delivery.</p>
+    <a class="btn ghost" id="confirmBtn" href="#" target="_blank" rel="noopener">Send payment confirmation</a>
+  </div>
+</section>
+<script>
+(function () {
+  var upiId = '9686445120@axl', art = document.getElementById('art'), amt = document.getElementById('amt');
+  var q = new URLSearchParams(location.search).get('art');
+  if (q) art.value = q;
+  function update() {
+    var label = art.options[art.selectedIndex].text, a = parseInt(amt.value, 10);
+    var upi = document.getElementById('upiBtn');
+    if (upi && upiId) {
+      var u = 'upi://pay?pa=' + encodeURIComponent(upiId) + '&pn=Zeen%20Arts&cu=INR&tn=' + encodeURIComponent(label);
+      if (a > 0) u += '&am=' + a;
+      upi.href = u;
+    }
+    var msg = 'Hi Zeen Arts! I have paid' + (a > 0 ? ' Rs. ' + a : '') + ' for ' + label + '. Sharing the screenshot.';
+    document.getElementById('confirmBtn').href = 'https://wa.me/919686445120?text=' + encodeURIComponent(msg);
+  }
+  art.addEventListener('change', update); amt.addEventListener('input', update); update();
+})();
+</script>
+</main>
+<footer>
+  <div class="script">Art that feels alive</div>
+  <div class="socials"><a href="https://wa.me/919686445120" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/zeen_arts_" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Dvkc4y1tw/" target="_blank" rel="noopener">Facebook</a><a href="https://youtube.com/@zeenarts1" target="_blank" rel="noopener">YouTube</a></div>
+  <p>© 2026 Shehzeen Syed (Zeen Arts). All artworks are original and hand-painted.</p>
+</footer>
+</body>
+</html>
