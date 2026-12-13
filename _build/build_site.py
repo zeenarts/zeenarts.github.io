@@ -436,6 +436,13 @@ def main():
              "contact.html": contact(), "pay.html": pay(has_qr)}
     for a in ART:
         pages[page_url(a)] = art_page(a, info)
+    # Old page addresses that were renamed: keep them working with a redirect.
+    legacy = {"art/05-boho-reverie.html": 5}
+    for old, no in legacy.items():
+        target = page_url(next(a for a in ART if a["no"] == no)).split("/")[-1]
+        pages[old] = (f'<!doctype html><meta charset="utf-8"><title>Redirecting…</title>'
+                      f'<meta http-equiv="refresh" content="0; url={target}">'
+                      f'<link rel="canonical" href="{target}"><a href="{target}">Continue</a>')
     for name, content in pages.items():
         (OUT / name).write_text(content, encoding="utf-8")
     (OUT / ".nojekyll").write_text("")

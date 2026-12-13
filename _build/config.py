@@ -112,7 +112,7 @@ ART = [
         ),
     ),
     dict(
-        no=5, name="Boho Art", title="Boho Reverie", src=6, size=(16, 20),
+        no=5, name="Boho Art", title="The Split", src=6, size=(16, 20),
         panels=[
             [(8.0, 27.6), (37.4, 27.6), (37.4, 61.6), (8.0, 61.6)],
             [(38.4, 27.4), (63.4, 27.4), (63.4, 61.8), (38.4, 61.8)],
@@ -122,7 +122,7 @@ ART = [
         scene="sofa", wall=(234, 222, 204),
         tagline="Warmth you can touch...",
         story=(
-            "Step through the arches and into a sun-warmed afternoon. Boho Reverie unfolds across three "
+            "Step through the arches and into a sun-warmed afternoon. The Split unfolds across three "
             "sculpted panels, each one a doorway into a calm, earthy world: a terracotta stair climbing towards "
             "a setting sun, a tall leaf unfurling in a golden niche, slender vases filled with dried grasses. "
             "The raised, sand-like texture around every arch catches the light like old plaster walls in a "
