@@ -130,6 +130,7 @@ def layout(title, body, depth=0, active="", desc=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <link rel="icon" href="{r}images/logo.png">
+<script>try{{var t=localStorage.getItem("zeen-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <link rel="stylesheet" href="{r}style.css">
 </head>
 <body>
@@ -137,6 +138,7 @@ def layout(title, body, depth=0, active="", desc=""):
   <a class="brand" href="{r}index.html"><img src="{r}images/logo.png" alt="Zeen Arts logo"><span>Zeen Arts</span></a>
   <input type="checkbox" id="menu" aria-label="Menu"><label for="menu" class="burger"><i></i><i></i><i></i></label>
   <nav>{nav}</nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme" title="Light / dark"><span class="sun">☀</span><span class="moon">☾</span></button>
 </header>
 <main>
 {body}
@@ -146,6 +148,7 @@ def layout(title, body, depth=0, active="", desc=""):
   <div class="socials">{socials}</div>
   <p>© {YEAR} {e(SITE['artist'])} (Zeen Arts). All artworks are original and hand-painted.</p>
 </footer>
+<script>(function(){{var b=document.getElementById("theme"),d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");function cur(){{return d.getAttribute("data-theme")||(m.matches?"dark":"light")}}b.addEventListener("click",function(){{var n=cur()==="dark"?"light":"dark";d.setAttribute("data-theme",n);try{{localStorage.setItem("zeen-theme",n)}}catch(e){{}}}});}})();</script>
 </body>
 </html>
 """
@@ -333,19 +336,27 @@ def pay(has_qr):
 # ----------------------------------------------------------------------------- css
 def css():
     g, gd, o, c, ink = (f"rgb{BRAND[k]}" for k in ("green", "green_dark", "orange", "cream", "ink"))
+    dark = ("--bg:#171611;--paper:none;--ink:#efe6d3;--muted:#a79f8d;--head:#b9c28a;--head2:#b9c28a;--link:#c6cf98;"
+            "--bar:rgba(23,22,17,.92);--card:rgba(255,255,255,.06);--thumb:#25231c;--band:rgba(185,194,138,.07);"
+            "--field:#211f19;--line:rgba(185,194,138,.22);--foot:#0f0e0b;--shadow:rgba(0,0,0,.5);--platebg:#fbf2e4;color-scheme:dark")
+    dark_vars = (":root[data-theme=dark]{" + dark + "}\n"
+                 "@media (prefers-color-scheme: dark){:root:not([data-theme=light]){" + dark + "}}")
     return f"""@font-face{{font-family:Script;src:url(fonts/Allura-Regular.ttf)}}
 @font-face{{font-family:Vibes;src:url(fonts/GreatVibes-Regular.ttf)}}
 @font-face{{font-family:Mont;src:url(fonts/Montserrat-400.ttf);font-weight:400}}
 @font-face{{font-family:Mont;src:url(fonts/Montserrat-600.ttf);font-weight:600}}
 @font-face{{font-family:Mont;src:url(fonts/Montserrat-700.ttf);font-weight:700}}
-:root{{--g:{g};--gd:{gd};--o:{o};--c:{c};--ink:{ink};--muted:rgb(120,112,98)}}
+:root{{--g:{g};--gd:{gd};--o:{o};--c:{c};--ink:{ink};--muted:rgb(120,112,98);color-scheme:light;
+--bg:{c};--paper:url(images/paper.jpg);--head:{g};--head2:{gd};--link:{gd};--bar:rgba(251,242,228,.94);
+--card:rgba(255,255,255,.58);--thumb:#eee6d8;--band:rgba(95,101,63,.08);--field:#fffdf8;--line:rgba(95,101,63,.2);--foot:{gd};--shadow:rgba(62,58,50,.12);--platebg:transparent}}
+{dark_vars}
 *{{box-sizing:border-box}}
 html{{scroll-behavior:smooth}}
-body{{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Mont,system-ui,sans-serif;color:var(--ink);background:var(--c) url(images/paper.jpg);line-height:1.7}}
+body{{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Mont,system-ui,sans-serif;color:var(--ink);background:var(--bg) var(--paper);line-height:1.7}}
 img{{max-width:100%;height:auto;display:block}}
-a{{color:var(--gd)}}
-.script{{font-family:Script,cursive;font-weight:400;color:var(--g);line-height:1.1;margin:.1em 0}}
-.vibes{{font-family:Vibes,cursive;font-weight:400;color:var(--gd)}}
+a{{color:var(--link)}}
+.script{{font-family:Script,cursive;font-weight:400;color:var(--head);line-height:1.1;margin:.1em 0}}
+.vibes{{font-family:Vibes,cursive;font-weight:400;color:var(--head2)}}
 h1.script{{font-size:clamp(2.8rem,7vw,4.6rem)}}
 h2.script{{font-size:clamp(2.2rem,5vw,3.4rem)}}
 .eyebrow{{color:var(--o);font-weight:600;letter-spacing:.25em;text-transform:uppercase;font-size:.75rem;margin:0}}
@@ -354,33 +365,39 @@ h2.script{{font-size:clamp(2.2rem,5vw,3.4rem)}}
 .wrap{{max-width:1180px;margin:0 auto;padding:3rem 1.25rem}}
 .narrow{{max-width:760px}}
 .section-head{{text-align:center;margin-bottom:2rem}}
-.top{{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.25rem;background:rgba(251,242,228,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(95,101,63,.15)}}
-.brand{{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:Script,cursive;font-size:2rem;color:var(--g)}}
-.brand img{{height:44px;width:auto}}
-.top nav{{display:flex;gap:1.6rem}}
+.top{{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.25rem;background:var(--bar);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}}
+.brand{{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:Script,cursive;font-size:2rem;color:var(--head)}}
+.brand img{{height:44px;width:auto;background:var(--platebg);border-radius:8px;padding:2px}}
+.top nav{{display:flex;gap:1.6rem;margin-left:auto}}
+.theme{{margin-left:1.2rem;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;cursor:pointer;line-height:1;display:inline-flex;align-items:center;justify-content:center}}
+.theme:hover{{border-color:var(--o);color:var(--o)}}
+.theme .moon{{display:none}}
+:root[data-theme=dark] .theme .sun{{display:none}}
+:root[data-theme=dark] .theme .moon{{display:inline}}
+@media (prefers-color-scheme: dark){{:root:not([data-theme=light]) .theme .sun{{display:none}}:root:not([data-theme=light]) .theme .moon{{display:inline}}}}
 .top nav a{{text-decoration:none;font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}}
 .top nav a.active,.top nav a:hover{{color:var(--o)}}
 #menu,.burger{{display:none}}
 .btn{{display:inline-block;background:var(--o);color:#fff;text-decoration:none;font-weight:600;padding:.8rem 1.5rem;border-radius:999px;border:2px solid var(--o);margin:.3rem;transition:.2s}}
 .btn:hover{{background:var(--gd);border-color:var(--gd)}}
-.btn.ghost{{background:transparent;color:var(--gd);border-color:var(--g)}}
-.btn.ghost:hover{{background:var(--g);color:#fff}}
+.btn.ghost{{background:transparent;color:var(--link);border-color:var(--head)}}
+.btn.ghost:hover{{background:var(--gd);border-color:var(--gd);color:#fff}}
 .hero{{text-align:center;padding:4rem 1.25rem 3rem}}
-.hero-logo{{width:220px;margin:0 auto 1rem}}
+.hero-logo{{width:220px;margin:0 auto 1rem;background:var(--platebg);border-radius:16px;padding:10px}}
 .hero h1{{font-size:clamp(3.2rem,9vw,6rem)}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.6rem}}
-.card{{text-decoration:none;color:inherit;background:rgba(255,255,255,.55);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(62,58,50,.08);transition:.25s}}
-.card:hover{{transform:translateY(-4px);box-shadow:0 12px 30px rgba(62,58,50,.16)}}
-.thumb{{aspect-ratio:4/5;background:#eee6d8;display:flex;align-items:center;justify-content:center;padding:1rem}}
+.card{{text-decoration:none;color:inherit;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px var(--shadow);transition:.25s}}
+.card:hover{{transform:translateY(-4px);box-shadow:0 12px 30px var(--shadow)}}
+.thumb{{aspect-ratio:4/5;background:var(--thumb);display:flex;align-items:center;justify-content:center;padding:1rem}}
 .thumb img{{max-height:100%;object-fit:contain;box-shadow:0 4px 12px rgba(0,0,0,.18)}}
 .meta{{padding:.9rem 1.1rem 1.2rem}}
-.meta h3{{font-family:Script,cursive;font-weight:400;font-size:1.9rem;color:var(--g);margin:0;line-height:1.2}}
+.meta h3{{font-family:Script,cursive;font-weight:400;font-size:1.9rem;color:var(--head);margin:0;line-height:1.2}}
 .no{{color:var(--o);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}}
 .size{{font-weight:600;font-size:.9rem}}
-.band{{background:rgba(95,101,63,.08)}}
+.band{{background:var(--band)}}
 .steps{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;text-align:center}}
 .steps span{{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--o);color:#fff;font-weight:700;align-items:center;justify-content:center}}
-.steps h3{{margin:.6rem 0 .2rem;color:var(--gd)}}
+.steps h3{{margin:.6rem 0 .2rem;color:var(--head2)}}
 .art{{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:start}}
 .art-img>img{{box-shadow:0 14px 40px rgba(0,0,0,.25);margin:0 auto;max-height:80vh;width:auto}}
 .panels{{display:flex;gap:.6rem;margin-top:1rem;justify-content:center}}
@@ -394,25 +411,26 @@ h2.script{{font-size:clamp(2.2rem,5vw,3.4rem)}}
 .pager{{display:flex;justify-content:space-between;gap:1rem;padding-top:0;font-weight:600;font-size:.9rem}}
 .pager a{{text-decoration:none}}
 .contacts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}}
-.contact{{display:flex;flex-direction:column;padding:1.2rem 1.4rem;border-radius:14px;background:rgba(255,255,255,.6);text-decoration:none;color:var(--ink);box-shadow:0 4px 16px rgba(62,58,50,.08)}}
+.contact{{display:flex;flex-direction:column;padding:1.2rem 1.4rem;border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);box-shadow:0 4px 16px var(--shadow)}}
 .contact strong{{color:var(--o);letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}}
 .payform{{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}}
 .payform label{{display:flex;flex-direction:column;font-weight:600;font-size:.85rem;gap:.35rem}}
-.payform select,.payform input{{font:inherit;padding:.7rem .8rem;border:1.5px solid rgba(95,101,63,.35);border-radius:10px;background:#fffdf8}}
+.payform select,.payform input{{font:inherit;padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}}
 .paygrid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}}
-.paybox{{background:rgba(255,255,255,.65);border-radius:14px;padding:1.4rem;text-align:center;box-shadow:0 4px 16px rgba(62,58,50,.08);margin-bottom:1rem}}
-.paybox h3{{margin:0 0 .3rem;color:var(--gd)}}
-.qr{{width:200px;margin:.8rem auto}}
+.paybox{{background:var(--card);border-radius:14px;padding:1.4rem;text-align:center;box-shadow:0 4px 16px var(--shadow);margin-bottom:1rem}}
+.paybox h3{{margin:0 0 .3rem;color:var(--head2)}}
+.qr{{width:200px;margin:.8rem auto;background:#fff;padding:8px;border-radius:8px}}
 main{{flex:1}}
-footer{{text-align:center;padding:2.5rem 1rem;background:var(--gd);color:#f2ead8}}
+footer{{text-align:center;padding:2.5rem 1rem;background:var(--foot);color:#f2ead8}}
 footer .script{{color:#f2ead8;font-size:2.4rem}}
 footer .socials{{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}}
 footer a{{color:#ffd9b0;font-weight:600;text-decoration:none}}
 footer p{{font-size:.8rem;opacity:.8;margin:0}}
 @media (max-width:820px){{
- .burger{{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem}}
+ .theme{{margin-left:auto;order:2}}
+ .burger{{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;order:3;margin-left:.4rem}}
  .burger i{{width:24px;height:2px;background:var(--ink)}}
- .top nav{{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--c);border-bottom:1px solid rgba(95,101,63,.2)}}
+ .top nav{{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}}
  .top nav a{{padding:.9rem 1.25rem}}
  #menu:checked~nav{{display:flex}}
  .art,.mock{{grid-template-columns:1fr;gap:1.5rem}}

@@ -8,6 +8,7 @@
 <meta property="og:title" content="Whispers in Relief | Zeen Arts">
 <meta property="og:description" content="Run your fingers across this canvas and it answers back. Whispers in Relief is a fully sculpted piece, where golden leaves rise from the surface, a…">
 <link rel="icon" href="../images/logo.png">
+<script>try{var t=localStorage.getItem("zeen-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -15,6 +16,7 @@
   <a class="brand" href="../index.html"><img src="../images/logo.png" alt="Zeen Arts logo"><span>Zeen Arts</span></a>
   <input type="checkbox" id="menu" aria-label="Menu"><label for="menu" class="burger"><i></i><i></i><i></i></label>
   <nav><a href="../index.html">Home</a><a href="../gallery.html" class=active>Gallery</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../pay.html">Pay</a></nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme" title="Light / dark"><span class="sun">☀</span><span class="moon">☾</span></button>
 </header>
 <main>
 
@@ -43,5 +45,6 @@
   <div class="socials"><a href="https://wa.me/919686445120" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/zeen_arts_" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1Dvkc4y1tw/" target="_blank" rel="noopener">Facebook</a><a href="https://youtube.com/@zeenarts1" target="_blank" rel="noopener">YouTube</a></div>
   <p>© 2026 Shehzeen Syed (Zeen Arts). All artworks are original and hand-painted.</p>
 </footer>
+<script>(function(){var b=document.getElementById("theme"),d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");function cur(){return d.getAttribute("data-theme")||(m.matches?"dark":"light")}b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";d.setAttribute("data-theme",n);try{localStorage.setItem("zeen-theme",n)}catch(e){}});})();</script>
 </body>
 </html>
