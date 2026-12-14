@@ -14,6 +14,9 @@ import qrcode
 from PIL import Image
 
 from config import ART, BRAND, CONTACTS, MEDIUM, STYLE, YEAR, ROOT, BUILD, FONTS, MOCK
+from mockups_real import tone
+
+WEB = BUILD / "web_assets"      # framed images + room mockups made by mockups_real.py
 
 # ----------------------------------------------------------------------------- settings
 SITE = dict(
@@ -56,10 +59,13 @@ def wa_link(msg):
 
 
 # ----------------------------------------------------------------------------- images
-def save_web(src, dst, max_px, quality=82):
-    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+def save_web(src, dst, max_px, quality=82, fx=None):
+    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime and not fx:
         return Image.open(dst).size
     im = Image.open(src).convert("RGB")
+    if fx:
+        im.thumbnail((max_px, max_px), Image.LANCZOS)
+        im = fx(im)
     im.thumbnail((max_px, max_px), Image.LANCZOS)
     dst.parent.mkdir(parents=True, exist_ok=True)
     im.save(dst, "JPEG", quality=quality, optimize=True, progressive=True)
@@ -84,14 +90,19 @@ def build_images():
     for a in ART:
         k = f"{a['no']:02d}"
         src = main_image(a)
-        big = save_web(src, IMG / f"art_{k}.jpg", 1600)
-        save_web(src, IMG / f"thumb_{k}.jpg", 700, 78)
-        save_web(MOCK / f"mock_{k}.jpg", IMG / f"mock_{k}.jpg", 1600)
+        big = save_web(src, IMG / f"art_{k}.jpg", 1600, fx=tone)
+        save_web(src, IMG / f"thumb_{k}.jpg", 700, 78, fx=tone)
+        if (WEB / f"mock_{k}.jpg").exists():           # realistic room mockup + oak floating-frame renders
+            for name in (f"mock_{k}.jpg", f"framed_{k}.webp", f"framed_thumb_{k}.webp"):
+                shutil.copy2(WEB / name, IMG / name)
+            big = Image.open(IMG / f"framed_{k}.webp").size
+        else:
+            save_web(MOCK / f"mock_{k}.jpg", IMG / f"mock_{k}.jpg", 1600)
         panels = []
         for i in range(1, n_panels(a) + 1):
             p = [f for f in art_files(a) if f.stem.endswith(f" - Panel {i}")]
             if p:
-                save_web(p[0], IMG / f"art_{k}_p{i}.jpg", 1200)
+                save_web(p[0], IMG / f"art_{k}_p{i}.jpg", 1200, fx=tone)
                 panels.append(f"art_{k}_p{i}.jpg")
         info[a["no"]] = dict(w=big[0], h=big[1], panels=panels)
     logo = Image.open(BUILD / "assets" / "logo.png")
@@ -158,7 +169,7 @@ def card(a, depth=0):
     r = "../" * depth
     k = f"{a['no']:02d}"
     return f"""<a class="card" href="{r}{page_url(a)}">
-  <div class="thumb"><img src="{r}images/thumb_{k}.jpg" alt="{e(a['title'])}" loading="lazy"></div>
+  <div class="thumb"><img src="{r}images/framed_thumb_{k}.webp" alt="{e(a['title'])}" loading="lazy"></div>
   <div class="meta"><span class="no">No. {k}</span><h3>{e(a['title'])}</h3><span class="size">{e(size_txt(a))}</span></div>
 </a>"""
 
@@ -217,7 +228,7 @@ def art_page(a, info):
     enquire = wa_link(f"Hi Zeen Arts! I'm interested in No. {k} \"{a['title']}\". Could you share the price?")
     body = f"""
 <section class="wrap art">
-  <div class="art-img"><img src="../images/art_{k}.jpg" width="{i['w']}" height="{i['h']}" alt="{e(a['title'])}">{panels}</div>
+  <div class="art-img"><img class="framed" src="../images/framed_{k}.webp" width="{i['w']}" height="{i['h']}" alt="{e(a['title'])}">{panels}</div>
   <div class="art-info">
     <p class="eyebrow">No. {k}</p>
     <h1 class="script">{e(a['title'])}</h1>
@@ -388,8 +399,8 @@ h2.script{{font-size:clamp(2.2rem,5vw,3.4rem)}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.6rem}}
 .card{{text-decoration:none;color:inherit;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px var(--shadow);transition:.25s}}
 .card:hover{{transform:translateY(-4px);box-shadow:0 12px 30px var(--shadow)}}
-.thumb{{aspect-ratio:4/5;background:var(--thumb);display:flex;align-items:center;justify-content:center;padding:1rem}}
-.thumb img{{max-height:100%;object-fit:contain;box-shadow:0 4px 12px rgba(0,0,0,.18)}}
+.thumb{{aspect-ratio:4/5;background:var(--thumb);display:flex;align-items:center;justify-content:center;padding:.4rem}}
+.thumb img{{max-height:100%;width:100%;object-fit:contain}}
 .meta{{padding:.9rem 1.1rem 1.2rem}}
 .meta h3{{font-family:Script,cursive;font-weight:400;font-size:1.9rem;color:var(--head);margin:0;line-height:1.2}}
 .no{{color:var(--o);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}}
@@ -399,7 +410,7 @@ h2.script{{font-size:clamp(2.2rem,5vw,3.4rem)}}
 .steps span{{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--o);color:#fff;font-weight:700;align-items:center;justify-content:center}}
 .steps h3{{margin:.6rem 0 .2rem;color:var(--head2)}}
 .art{{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:start}}
-.art-img>img{{box-shadow:0 14px 40px rgba(0,0,0,.25);margin:0 auto;max-height:80vh;width:auto}}
+.art-img>img{{margin:0 auto;max-height:82vh;width:auto;max-width:100%}}
 .panels{{display:flex;gap:.6rem;margin-top:1rem;justify-content:center}}
 .panels img{{height:110px;width:auto;box-shadow:0 3px 10px rgba(0,0,0,.2)}}
 .art-info .size{{font-size:1.15rem;margin:.4rem 0 0}}

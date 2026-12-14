@@ -81,6 +81,23 @@ then run `build_site.py` again:
 Prices are never shown on the website ("price on request"). Buyers agree the price on WhatsApp,
 then pay the agreed amount on the Pay page and send a screenshot.
 
+## Artwork presentation (website)
+
+The website shows each painting with a gentle tone lift (slightly richer contrast and colour) in a thin oak
+floating frame, and in a realistic room at true scale.
+
+```bash
+cd _build
+.venv/bin/python mockups_real.py web      # frames + room mockups -> _build/web_assets/
+.venv/bin/python build_site.py            # website -> Website/
+```
+
+- `mockups_real.py` picks a room for each painting by size and brightness, removes the room photo's original
+  picture, hangs the painting at the right height with soft shadows, and matches the room's colour and grain.
+- Room photos are in `_build/rooms/` (sources and licences in `rooms/sources.tsv`). The warm rooms are free-to-use
+  photos from Unsplash (Unsplash License). The other rooms are Creative Commons Zero / public domain.
+- To change the frame, edit `FRAMES` / `ROOM` at the top of `mockups_real.py`.
+
 ## Publishing the website for free
 
 The site is plain HTML/CSS, so any static host works:
