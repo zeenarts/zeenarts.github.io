@@ -90,13 +90,13 @@ def build_images():
     for a in ART:
         k = f"{a['no']:02d}"
         src = main_image(a)
-        big = save_web(src, IMG / f"art_{k}.jpg", 1600, fx=tone)
-        save_web(src, IMG / f"thumb_{k}.jpg", 700, 78, fx=tone)
+        big = (1, 1)
         if (WEB / f"mock_{k}.jpg").exists():           # realistic room mockup + oak floating-frame renders
             for name in (f"mock_{k}.jpg", f"framed_{k}.webp", f"framed_thumb_{k}.webp"):
                 shutil.copy2(WEB / name, IMG / name)
             big = Image.open(IMG / f"framed_{k}.webp").size
-        else:
+        else:                                          # fallback if web_assets hasn't been built
+            big = save_web(src, IMG / f"art_{k}.jpg", 1600, fx=tone)
             save_web(MOCK / f"mock_{k}.jpg", IMG / f"mock_{k}.jpg", 1600)
         panels = []
         for i in range(1, n_panels(a) + 1):
