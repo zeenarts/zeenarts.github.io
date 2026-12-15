@@ -25,20 +25,39 @@ OUT = ROOT / "Mockup Preview"
 # remove = fractional rect (x0, y0, x1, y1) of an existing picture to paint out.
 # ref  = y (fraction) of the furniture line the art hangs above; drop_in = gap above it.
 # crop_bottom = lowest y shown in the final image; max_w / max_h = largest art group (inches) that fits.
-ROOM = {
-    "sofa_grey": dict(file="c10.jpg", ppi=31.3, remove=(0.388, 0.215, 0.620, 0.458), cx=0.495,
-                      ref=0.545, drop_in=9.0, crop_bottom=0.74, min_h=0.45, max_w=76, max_h=34),
-    "sofa_brown": dict(file="u10.jpg", ppi=32.0, remove=None, cx=0.49,
-                       ref=0.475, drop_in=9.0, crop_bottom=0.60, min_h=0.30, max_w=78, max_h=42, x_max=0.972),
-    "console_cream": dict(file="u29.jpg", ppi=24.0, remove=(0.350, 0.040, 0.648, 0.305), cx=0.502,
-                          ref=0.525, drop_in=12.0, crop_bottom=0.72, min_h=0.55, max_w=38, max_h=25),
-    "console_white": dict(file="c3.jpg", ppi=36.0, remove=(0.385, 0.05, 0.610, 0.485), cx=0.51,
-                          ref=0.575, drop_in=12.0, crop_bottom=0.70, min_h=0.45, max_w=80, max_h=44,
-                          stand_cx=0.45),
-    "bench_dark": dict(file="u42.jpg", ppi=22.0, donor=(0.70, 0.03, 0.99, 0.34), cx=0.50,
-                       remove=[(0.376, 0.160, 0.635, 0.395), (0.398, 0.395, 0.635, 0.532), (0.398, 0.425, 0.665, 0.492)],
-                       ref=0.53, drop_in=6.0, crop_bottom=0.90, min_h=0.55, max_w=56, max_h=38,
-                       stand_ref=0.695, stand_cx=0.625),
+ROOM = {  # all photos: Unsplash (free to use), blank wall above the furniture, nothing painted out
+    "sofa_white":   dict(file="n10.jpg", ppi=19.0, remove=None, cx=0.37, ref=0.46, drop_in=8.0, crop_bottom=0.80, min_h=0.55),
+    "console_oak":  dict(file="n11.jpg", ppi=21.0, remove=None, cx=0.235, ref=0.63, drop_in=10.0, crop_bottom=0.85, min_h=0.50,
+                         stand_ref=0.632),
+    "sofa_cream":   dict(file="n12.jpg", ppi=23.0, remove=None, cx=0.30, ref=0.55, drop_in=8.0, crop_bottom=0.85, min_h=0.55),
+    "sofa_concrete": dict(file="n13.jpg", ppi=15.0, remove=None, cx=0.49, ref=0.52, drop_in=8.0, crop_bottom=0.90, min_h=0.55),
+    "sofa_green":   dict(file="n16.jpg", ppi=14.0, remove=None, cx=0.565, ref=0.53, drop_in=8.0, crop_bottom=0.86, min_h=0.50),
+    "sofa_cord":    dict(file="n27.jpg", ppi=26.0, remove=None, cx=0.50, ref=0.45, drop_in=6.0, crop_bottom=0.80, min_h=0.55),
+    "bench_gallery": dict(file="n29.jpg", ppi=11.8, remove=None, cx=0.50, ref=0.69, drop_in=9.0, crop_bottom=0.93, min_h=0.55),
+    "chairs_concrete": dict(file="n30.jpg", ppi=12.0, remove=None, cx=0.515, ref=0.52, drop_in=8.0, crop_bottom=0.95, min_h=0.60),
+    "bed_wood":     dict(file="n34.jpg", ppi=16.0, remove=None, cx=0.68, ref=0.45, drop_in=8.0, crop_bottom=0.80, min_h=0.55, x_max=0.95),
+    "bed_dark":     dict(file="n36.jpg", ppi=12.0, remove=None, cx=0.485, ref=0.67, drop_in=9.0, crop_bottom=0.95, min_h=0.60),
+    "wall_peach":   dict(file="n39.jpg", ppi=15.0, remove=None, cx=0.55, ref=0.72, drop_in=14.0, crop_bottom=0.92, min_h=0.60, x_max=0.995),
+    "chair_blue":   dict(file="n40.jpg", ppi=16.0, remove=None, cx=0.33, ref=0.48, drop_in=9.0, crop_bottom=0.88, min_h=0.55),
+    "chair_wing":   dict(file="n41.jpg", ppi=15.5, remove=None, cx=0.70, ref=0.37, drop_in=6.0, crop_bottom=0.92, min_h=0.60),
+    "shelf_black":  dict(file="n43.jpg", ppi=27.0, remove=None, cx=0.48, ref=0.655, drop_in=6.0, crop_bottom=0.75, min_h=0.50,
+                         stand_ref=0.657),
+    "cabinet_white": dict(file="n45.jpg", ppi=29.0, remove=None, cx=0.64, ref=0.71, drop_in=17.0, crop_bottom=0.86, min_h=0.45,
+                          stand_ref=0.712),
+}
+
+# painting no -> (room, stand on furniture?, horizontal centre override)
+PLAN = {
+    1: ("sofa_white", False, None),   2: ("sofa_concrete", False, None), 3: ("sofa_green", False, None),
+    4: ("console_oak", False, None),  5: ("bench_gallery", False, None), 6: ("sofa_white", False, None),
+    7: ("sofa_green", False, None),   8: ("shelf_black", True, 0.715),   9: ("cabinet_white", True, 0.65),
+    10: ("sofa_cord", False, 0.30),  11: ("wall_peach", False, None),   12: ("chairs_concrete", False, None),
+    13: ("console_oak", False, None), 14: ("sofa_cream", False, None),   15: ("sofa_cream", False, None),
+    16: ("cabinet_white", True, 0.63), 17: ("shelf_black", True, 0.725), 18: ("console_oak", True, 0.095),
+    19: ("sofa_cord", False, None),   20: ("cabinet_white", True, 0.655),   21: ("chair_blue", False, None),
+    22: ("chair_blue", False, None),  23: ("chair_wing", False, None),   24: ("shelf_black", False, None),
+    25: ("wall_peach", False, None),  26: ("bench_gallery", False, None), 27: ("sofa_cord", False, None),
+    28: ("bed_wood", False, None),    29: ("bed_dark", False, None),     30: ("bed_wood", False, None),
 }
 
 FRAMES = {  # frame face colour, face width (in), gap between canvas and frame (in)
@@ -276,7 +295,7 @@ def _room(key):
     if key not in _room_cache:
         cfg = ROOM[key]
         arr = np.asarray(Image.open(ROOMS / cfg["file"]).convert("RGB"))
-        if cfg["remove"]:
+        if cfg.get("remove"):
             arr = _fill_rect(arr, cfg["remove"], cfg.get("donor"))
         _room_cache[key] = arr
     return _room_cache[key]
@@ -310,36 +329,12 @@ def brightness(no):
 
 
 def assign_rooms():
-    """Pick a room for every painting: fits the size, light art on dark walls, dark art on light walls."""
-    use = {k: 0 for k in ROOM}
-    plan = {}
-    for a in sorted(ART, key=lambda x: -group_size(x)[0] * group_size(x)[1]):   # biggest first
-        no = a["no"]
-        gw, gh = group_size(a)
-        if is_small(a):
-            small_i = sum(1 for v in plan.values() if v[2] == "small")
-            plan[no] = [("console_cream", False, "small"), ("bench_dark", True, "small")][small_i % 2]
-            use[plan[no][0]] += 1
-            continue
-        fits = [k for k, c in ROOM.items() if gw <= c["max_w"] and gh <= c["max_h"]]
-        lum = brightness(no)
-        pref = ["sofa_brown", "bench_dark"] if lum > 105 else ["console_cream", "sofa_grey", "console_white"]
-        cand = [k for k in fits if k in pref] or fits
-        k = min(cand, key=lambda r: use[r])
-        use[k] += 1
-        plan[no] = (k, False, "")
-    return plan
+    """Hand-picked room for every painting (see PLAN): size fits, wall colour suits the art, no room used more than 3 times."""
+    return {no: (r, st, "small" if is_small(next(a for a in ART if a["no"] == no)) else "") for no, (r, st, _) in PLAN.items()}
 
 
-def cx_for(no, plan):
-    """Spread standing pieces along the console so they don't all sit in the same spot."""
-    if plan[no][1] and plan[no][0] == "console_white":
-        i = sorted(n for n, v in plan.items() if v[1] and v[0] == "console_white").index(no)
-        return [0.40, 0.47, 0.54, 0.43, 0.51][i % 5]
-    if plan[no][2] == "small" and plan[no][0] == "console_cream":
-        i = sorted(n for n, v in plan.items() if v[0] == "console_cream" and v[2] == "small").index(no)
-        return [0.502, 0.455, 0.55, 0.48, 0.525][i % 5]
-    return None
+def cx_for(no, plan=None):
+    return PLAN[no][2]
 
 
 def scene(no, room_key, stand=False, style="oak", tone_strength=1.0, out_w=1800, gap_in=1.6, cx=None):
@@ -369,9 +364,9 @@ def scene(no, room_key, stand=False, style="oak", tone_strength=1.0, out_w=1800,
     # crop: from just above the art down to the furniture line, 3:2 or taller, centred on the art
     small = is_small(a)
     ref_used = cfg.get("stand_ref", cfg["ref"]) if stand else cfg["ref"]
-    y1 = min(cfg["crop_bottom"], ref_used + 0.10) * H if small else cfg["crop_bottom"] * H
+    y1 = min(cfg["crop_bottom"], ref_used + 0.10) * H if (small and stand) else cfg["crop_bottom"] * H
     need = (y1 - top) * 1.16
-    ch = max(need, (0.36 if small else cfg["min_h"]) * H)
+    ch = max(need, (0.36 if (small and stand) else cfg["min_h"]) * H)
     xmax = W * cfg.get("x_max", 1.0)
     cw = min(xmax, 1.5 * ch)
     if cw >= xmax:
