@@ -206,10 +206,9 @@ def round_seal(c, cx, cy):
     for ang in (0, 180):
         a = math.radians(ang)
         c.circle(cx + (R - 5.9 * mm) * math.cos(a), cy + (R - 5.9 * mm) * math.sin(a), 1.1 * mm, fill=1, stroke=0)
-    lh = logo(c, cx, cy + 12.5 * mm, 22 * mm)
-    c.setFillColor(GREEN_D)
-    c.setFont("Script", 13)
-    c.drawCentredString(cx, cy + 12.5 * mm - lh - 4.6 * mm, "Thank you")
+    lw = 30 * mm                                   # logo centred in the cream circle
+    li = Image.open(LOGO)
+    logo(c, cx, cy + lw * li.height / li.width / 2, lw)
     c.restoreState()
 
 
