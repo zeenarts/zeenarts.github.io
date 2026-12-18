@@ -26,6 +26,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 from config import BRAND, BUILD, FONTS, ROOT
+from logo_vec import aspect, draw_logo
 
 ASSETS = BUILD / "assets"
 OUT = ROOT / "Stickers"
@@ -52,10 +53,7 @@ SEAL_D = 60 * mm
 
 
 def logo(c, cx, top, width):
-    li = Image.open(LOGO)
-    h = width * li.height / li.width
-    c.drawImage(str(LOGO), cx - width / 2, top - h, width, h, mask="auto")
-    return h
+    return draw_logo(c, cx, top, width)   # true vector logo
 
 
 def qr(c, url, x, y, size, color):
@@ -207,8 +205,7 @@ def round_seal(c, cx, cy):
         a = math.radians(ang)
         c.circle(cx + (R - 5.9 * mm) * math.cos(a), cy + (R - 5.9 * mm) * math.sin(a), 1.1 * mm, fill=1, stroke=0)
     lw = 30 * mm                                   # logo centred in the cream circle
-    li = Image.open(LOGO)
-    logo(c, cx, cy + lw * li.height / li.width / 2, lw)
+    logo(c, cx, cy + lw * aspect() / 2, lw)
     c.restoreState()
 
 

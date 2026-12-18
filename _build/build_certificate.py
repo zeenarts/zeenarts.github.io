@@ -15,6 +15,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 from config import BRAND, FONTS, ROOT, BUILD
+from logo_vec import draw_logo
 
 ASSETS = BUILD / "assets"
 OUT = ROOT / "Certificate of Authenticity - A3.pdf"
@@ -134,13 +135,9 @@ def build(out=OUT):
 
     cx = PW / 2
     # logo
-    from PIL import Image
-    logo = ASSETS / "logo.png"
     lw = 150
-    li = Image.open(logo)
-    lh = lw * li.height / li.width
     top = PH - m - 48
-    c.drawImage(str(logo), cx - lw / 2, top - lh, lw, lh, mask="auto")
+    lh = draw_logo(c, cx, top, lw)        # true vector logo
     y = top - lh - 82
 
     # title
